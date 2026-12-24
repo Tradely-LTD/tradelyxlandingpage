@@ -125,7 +125,7 @@ export default function HowItWorks() {
             How it <span className="text-gradient-signal">works</span>
           </h2>
 
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
             {TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -148,10 +148,10 @@ export default function HowItWorks() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
-              className="mt-10 grid gap-10 md:grid-cols-2 md:items-center"
+              className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center"
             >
-              <div className="flex flex-col gap-6">
-                <div className="flex gap-2">
+              <div className="flex min-w-0 flex-col gap-6">
+                <div className="flex flex-wrap gap-2">
                   {activeTab.roles.map((role) => (
                     <span
                       key={role}
@@ -196,7 +196,7 @@ export default function HowItWorks() {
                 </ButtonLink>
               </div>
 
-              <div ref={panelRef}>
+              <div ref={panelRef} className="min-w-0">
                 {activeTab.key === "rfq" ? (
                   <div className="bg-bg-card border-border shadow-[0_0_60px_-20px_rgba(47,227,127,0.25)] overflow-hidden rounded-2xl border">
                     <div className="aspect-video w-full">
