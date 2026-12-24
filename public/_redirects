@@ -1,0 +1,3 @@
+# Single-page app: let the app handle /privacy-policy, /terms-of-service,
+# /account-deletion and any other path, instead of Netlify answering 404.
+/*    /index.html   200

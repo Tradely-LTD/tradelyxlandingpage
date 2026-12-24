@@ -7,6 +7,7 @@ import StoreBadge from "../components/StoreBadge";
 import { ButtonLink } from "../components/Button";
 import heroFanned from "../assets/mockups/hero-fanned.png";
 import heroFactory from "../assets/mockups/hero-factory.jpg";
+import { appUrl } from "../lib/app";
 
 const STATS = [
   { value: 54, label: "Countries reached" },
@@ -172,7 +173,7 @@ export default function Hero() {
             </p>
 
             <div className="hero-fade mt-8 flex flex-wrap items-center gap-4">
-              <ButtonLink href="#signup">Post your first RFQ →</ButtonLink>
+              <ButtonLink href={appUrl("/rfq/new")}>Post your first RFQ →</ButtonLink>
               <ButtonLink href="#how-it-works" variant="secondary">
                 See how it works
               </ButtonLink>

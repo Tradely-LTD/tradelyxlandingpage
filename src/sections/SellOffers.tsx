@@ -3,6 +3,7 @@ import { ButtonLink } from "../components/Button";
 import SectionHeading from "../components/SectionHeading";
 import { useRevealGroup } from "../hooks/useRevealGroup";
 import { useParallax } from "../hooks/useParallax";
+import { appUrl } from "../lib/app";
 
 const POINTS = [
   {
@@ -61,7 +62,7 @@ export default function SellOffers() {
             ))}
           </ul>
 
-          <ButtonLink href="#signup" className="mt-8 w-fit">
+          <ButtonLink href={appUrl("/seller/offers/new")} className="mt-8 w-fit">
             Post a Sell Offer
           </ButtonLink>
         </div>

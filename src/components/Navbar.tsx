@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { ButtonLink } from "./Button";
+import { appUrl } from "../lib/app";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
@@ -58,7 +59,13 @@ export default function Navbar() {
           >
             Contact
           </a>
-          <ButtonLink href="#signup" className="px-6 py-2.5 text-sm">
+          <a
+            href={appUrl("/login")}
+            className="rounded-lg px-4 py-2 font-medium text-text-secondary transition-colors hover:bg-white/6 hover:text-text-primary"
+          >
+            Log in
+          </a>
+          <ButtonLink href={appUrl("/register")} className="px-6 py-2.5 text-sm">
             Sign Up
           </ButtonLink>
         </div>
@@ -93,7 +100,14 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#signup"
+              href={appUrl("/login")}
+              onClick={() => setMobileOpen(false)}
+              className="border-b border-border px-6 py-4 font-medium text-text-primary"
+            >
+              Log in
+            </a>
+            <a
+              href={appUrl("/register")}
               onClick={() => setMobileOpen(false)}
               className="m-4 rounded-lg bg-lime px-6 py-3 text-center font-bold text-[#07240f]"
             >

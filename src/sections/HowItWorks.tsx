@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, EASE } from "../lib/gsap";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { ButtonLink } from "../components/Button";
+import { appUrl } from "../lib/app";
 
 const RFQ_VIDEO_ID = "3HjSYKSt-Go";
 const RFQ_VIDEO_TITLE = "TradelyX RFQ: Simplifying the Way You Source African Commodities!";
@@ -190,7 +191,7 @@ export default function HowItWorks() {
                   ))}
                 </ol>
 
-                <ButtonLink href="#signup" className="w-fit">
+                <ButtonLink href={appUrl(activeTab.key === "rfq" ? "/rfq/new" : "/register")} className="w-fit">
                   {activeTab.cta}
                 </ButtonLink>
               </div>
