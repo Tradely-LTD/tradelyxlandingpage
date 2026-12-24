@@ -12,6 +12,7 @@ import iconInstagram from "../assets/figma-exports/icon-instagram.svg";
 import iconLinkedin from "../assets/figma-exports/icon-linkedin.svg";
 import iconWhatsapp from "../assets/figma-exports/icon-whatsapp.svg";
 import iconTelegram from "../assets/figma-exports/icon-telegram.svg";
+import { appUrl } from "../lib/app";
 
 const WHATSAPP_LINK = "https://wa.me/2348088888672";
 const TELEGRAM_LINK = "https://t.me/+fjdFr7OKyi9jMzhk";
@@ -78,7 +79,7 @@ export default function Footer() {
           )}
         </div>
         <div className="flex flex-wrap justify-center gap-3">
-          <ButtonLink href="#signup">Get Started Now</ButtonLink>
+          <ButtonLink href={appUrl("/register")}>Get Started Now</ButtonLink>
           <ButtonLink href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" variant="outline">
             Join our Telegram Community
           </ButtonLink>

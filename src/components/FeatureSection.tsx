@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "./Button";
 import { useParallax } from "../hooks/useParallax";
 import { useRevealGroup } from "../hooks/useRevealGroup";
+import { appUrl } from "../lib/app";
 
 export default function FeatureSection({
   id,
@@ -53,7 +54,7 @@ export default function FeatureSection({
         {title}
       </h2>
       <p className="text-text-secondary text-lg leading-relaxed">{description}</p>
-      <ButtonLink href="#signup" variant="secondary" className="mt-2 w-fit">
+      <ButtonLink href={appUrl("/register")} variant="secondary" className="mt-2 w-fit">
         Get Started Now
       </ButtonLink>
     </div>

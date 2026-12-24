@@ -2,6 +2,7 @@ import { ButtonLink } from "../components/Button";
 import SectionHeading from "../components/SectionHeading";
 import { useRevealGroup } from "../hooks/useRevealGroup";
 import { useParallax } from "../hooks/useParallax";
+import { appUrl } from "../lib/app";
 
 const AUDIENCES = [
   {
@@ -62,7 +63,7 @@ export default function WhoWeServe() {
                 </span>
                 <h3 className="text-text-primary text-xl font-bold">{audience.title}</h3>
                 <p className="text-text-secondary flex-1 leading-relaxed">{audience.description}</p>
-                <ButtonLink href="#signup" variant="outline" className="w-fit px-6 py-2 text-sm">
+                <ButtonLink href={appUrl("/register")} variant="outline" className="w-fit px-6 py-2 text-sm">
                   Register Now
                 </ButtonLink>
               </div>

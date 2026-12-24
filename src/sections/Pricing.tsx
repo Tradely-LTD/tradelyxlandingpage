@@ -5,6 +5,7 @@ import { ButtonLink } from "../components/Button";
 import SectionHeading from "../components/SectionHeading";
 import { useRevealGroup } from "../hooks/useRevealGroup";
 
+import { APP_URL } from "../lib/app";
 /**
  * Plans and prices, read live from the marketplace API.
  *
@@ -15,7 +16,7 @@ import { useRevealGroup } from "../hooks/useRevealGroup";
  * empty.
  */
 const API = import.meta.env.VITE_TRADELY_API_URL || "https://app.tradelyx.com";
-const APP = import.meta.env.VITE_TRADELY_APP_URL || "https://web.tradelyx.com";
+const APP = APP_URL;
 
 type Audience = "seller" | "buyer";
 type Currency = "NGN" | "USD";
