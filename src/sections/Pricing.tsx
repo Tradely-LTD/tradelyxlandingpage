@@ -53,7 +53,7 @@ const SNAPSHOT: Record<Currency, Plans> = (() => {
     const sellerLimits = { quotes_per_month: null, active_products: null, active_sell_offers: null, ai_readings_per_day: 10 };
     return [
       { key: "free_seller", name: "Free Seller", audience: "seller", description: "Start selling on TradelyX for free.", isFree: true, rank: 0, pricePrefix: null, price: { year: 0 }, features: SELLER_BUILT, limits: { quotes_per_month: 3, active_products: 3, active_sell_offers: 3, ai_readings_per_day: 2 } },
-      { key: "verified_seller", name: "Verified Seller", audience: "seller", description: "A Verified Seller badge, unlimited quotes and listings.", isFree: false, rank: 1, pricePrefix: null, price: p(60000, 50), features: [f("kyc_badge", "KYC verification and plan badge"), ...SELLER_BUILT, f("buyer_contact_details", "Buyer contact details", "coming_soon"), f("store_viewers", "Who viewed my store", "coming_soon")], limits: sellerLimits },
+      { key: "verified_seller", name: "Verified Seller", audience: "seller", description: "A Verified Seller badge, unlimited quotes and listings.", isFree: false, rank: 1, pricePrefix: null, price: p(45000, 35), features: [f("kyc_badge", "KYC verification and plan badge"), ...SELLER_BUILT, f("buyer_contact_details", "Buyer contact details", "coming_soon"), f("store_viewers", "Who viewed my store", "coming_soon")], limits: sellerLimits },
       { key: "exporter_pro", name: "Exporter Pro", audience: "seller", description: "For exporters: search priority, export requests and more.", isFree: false, rank: 2, pricePrefix: null, price: p(180000, 150), features: [f("kyc_badge", "KYC verification and plan badge"), ...SELLER_BUILT, f("search_priority", "Search priority", "coming_soon"), f("featured_listings", "Featured listings", "coming_soon")], limits: sellerLimits },
       { key: "trade_house", name: "Trade House", audience: "seller", description: "For large trading houses, with an account officer.", isFree: false, rank: 3, pricePrefix: "from", price: p(500000, 400), features: [f("kyc_badge", "KYC verification and plan badge"), f("account_officer", "Account officer"), ...SELLER_BUILT, f("multiple_users", "Multiple users", "coming_soon")], limits: sellerLimits },
       { key: "free_buyer", name: "Free Buyer", audience: "buyer", description: "Browse, order and pay for free.", isFree: true, rank: 0, pricePrefix: null, price: { year: 0 }, features: [f("lpo_tools", "LPO / procurement tools"), f("verified_seller_matching", "Matching to verified sellers")], limits: { rfq_per_month: 3, ai_readings_per_day: 2 } },
@@ -61,8 +61,8 @@ const SNAPSHOT: Record<Currency, Plans> = (() => {
     ];
   };
   return {
-    NGN: { currency: "NGN", joiningFee: { amount: 20000, currency: "NGN" }, vat: { percent: 7.5 }, plans: plans("NGN") },
-    USD: { currency: "USD", joiningFee: { amount: 15, currency: "USD" }, vat: null, plans: plans("USD") },
+    NGN: { currency: "NGN", joiningFee: null, vat: { percent: 7.5 }, plans: plans("NGN") },
+    USD: { currency: "USD", joiningFee: null, vat: null, plans: plans("USD") },
   };
 })();
 
@@ -207,7 +207,7 @@ export default function Pricing() {
         </div>
 
         <div className="text-text-dim mx-auto mt-10 max-w-2xl space-y-1 text-center text-sm">
-          {view.joiningFee && (
+          {view.joiningFee && view.joiningFee.amount > 0 && (
             <p>A one-time joining fee of {money(view.joiningFee.amount, view.joiningFee.currency)} is added to your first paid plan.</p>
           )}
           {view.vat && <p>Prices exclude VAT. VAT at {view.vat.percent}% is added at checkout for members in Nigeria.</p>}
